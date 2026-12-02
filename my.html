@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="an" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام اداره نتائج الطلاب </title>
+    <link rel="stylesheet"  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" >
+
+<!-- CSS -->
+<style>
+
+    body {
+        background: linear-gradient(135deg, #a6cab2, #b5c9bd);
+        font-family: Arial, sans-serif;
+        color: #37483e;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 900px;
+        padding-bottom: 40px;
+    }
+
+    .main-card {
+        background-color: white;
+        padding: 30px;
+        border-radius: 22px;
+        box-shadow: 0 8px 25px rgba(88, 130, 102, 0.12);
+        margin-bottom: 25px;
+        border: 1px solid #e2eee5;
+    }
+
+    h1 {
+        color: #527b63;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: #91ab99;
+        font-size: 14px;
+    }
+
+    .section-title {
+        color: #527b63;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    hr {
+        border-color: #dcebe1;
+        margin: 25px 0;
+    }
+
+    .form-label {
+        color: #527b63;
+        font-weight: bold;
+    }
+
+    .form-control {
+        border: 1px solid #d5e7db;
+        border-radius: 12px;
+        padding: 12px;
+        background-color: #f8fcf9;
+        transition: 0.3s;
+    }
+
+    .form-control:focus {
+        border-color: #8db49a;
+        box-shadow: 0 0 8px rgba(141, 180, 154, 0.2);
+        background-color: white;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .btn-primary {
+        background-color: #6d997b;
+        border-color: #6d997b;
+    }
+
+    .btn-primary:hover {
+        background-color: #567e63;
+        border-color: #567e63;
+    }
+
+    .btn-success {
+        background-color: #91b7a0;
+        border-color: #60856f;
+    }
+
+    .btn-success:hover {
+        background-color: #75a187;
+        border-color: #75a187;
+    }
+
+    .btn {
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .student-item {
+        background-color: #f0f7f2;
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        border-right: 5px solid #91b7a0;
+    }
+
+    .report-card {
+        background-color: #edf7f0;
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .alert-danger {
+        border-radius: 12px;
+    }
+
+    @media (max-width: 576px) {
+
+        .main-card {
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+        }
+
+        .buttons {
+            flex-direction: column;
+        }
+
+        .buttons button {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+
+</head>
+<body>
+    
+<div class="container mt-5">
+
+    <div class="main-card">
+
+        <h1 class="text-center">🎓 نظام إدارة نتائج الطلاب</h1>
+        <p class="text-center subtitle">Student Results Management System</p>
+
+        <hr>
+
+        <!-- بيانات الطالب -->
+        <h4 class="section-title">بيانات الطالب</h4>
+
+        <div class="mb-3">
+            <label class="form-label">اسم الطالب</label>
+            <input type="text" id="studentName" class="form-control" placeholder="أدخل اسم الطالب">
+        </div>
+
+        <!-- الدرجات -->
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">المادة الأولى</label>
+                <input type="number" id="grade1" class="form-control" placeholder="الدرجة">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">المادة الثانية</label>
+                <input type="number" id="grade2" class="form-control" placeholder="الدرجة">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">المادة الثالثة</label>
+                <input type="number" id="grade3" class="form-control" placeholder="الدرجة">
+            </div>
+
+        </div>
+
+        <!-- الحضور -->
+        <div class="mb-3">
+            <label class="form-label">نسبة الحضور</label>
+            <input type="number" id="attendance" class="form-control" placeholder="نسبة الحضور من 100">
+        </div>
+
+        <!-- صندوق الأخطاء -->
+        <div id="errorBox" class="alert alert-danger d-none"></div>
+
+        <!-- الأزرار -->
+        <div class="buttons">
+
+            <button id="addStudent" class="btn btn-primary">
+                ➕ إضافة طالب
+            </button>
+
+            <button id="graceBtn" class="btn btn-success">
+                ⭐️ تفعيل لجنة الرأفة
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- قائمة الطلاب -->
+    <div class="main-card mt-4">
+
+        <h4 class="section-title">📋 قائمة الطلاب</h4>
+
+        <div id="studentsBox">
+            <!-- الطلاب هيظهروا هنا -->
+        </div>
+
+    </div>
+
+    <!-- التقرير -->
+    <div class="main-card mt-4">
+
+        <h4 class="section-title">📊 التقرير النهائي</h4>
+
+        <div id="reportBox">
+            <!-- التقرير هيظهر هنا -->
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JavaScript -->
+<script src="http://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="my.js"></script>
+
+</body>
+</html>
